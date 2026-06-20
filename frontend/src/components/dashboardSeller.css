@@ -1,0 +1,113 @@
+
+/* styles.css */
+.app {
+  display: flex;
+  font-family: sans-serif;
+}
+
+.sidebar {
+  width: 220px;
+  background: #ff6a00;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar nav a {
+  display: block;
+  margin: 15px 0;
+  cursor: pointer;
+}
+
+.sidebar .active {
+  font-weight: bold;
+}
+
+.main {
+  flex: 1;
+  background: #f9fafb;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: white;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: gray;
+}
+
+.cards {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  flex: 1;
+  border-radius: 10px;
+}
+
+.content {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.form-card {
+  background: white;
+  padding: 20px;
+  flex: 1;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select {
+  padding: 10px;
+}
+
+.upload {
+  border: 2px dashed #ff6a00;
+  padding: 20px;
+  text-align: center;
+}
+
+.form-card button {
+  background: #ff6a00;
+  color: white;
+  padding: 10px;
+  border: none;
+}
+
+.table {
+  background: white;
+  padding: 20px;
+  flex: 1;
+  border-radius: 10px;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid #ddd;
+  padding: 10px;
+}

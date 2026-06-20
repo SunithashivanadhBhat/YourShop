@@ -10,7 +10,7 @@ export default function Home() {
       }
   
   return (
-    <div>
+    <div className="container">
       <nav className="navbar">
       <img src=""/>
       <ul className="nav-links">

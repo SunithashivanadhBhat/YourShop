@@ -18,6 +18,10 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+    role: {
+        type:String,
+        required:true
     }
 });
 
@@ -30,16 +34,13 @@ userSchema.pre("save", function(next){
     this.password=hashedPassword;
     next();
 });
-userSchema.static("matchPassword", async function(email, password){
-      const user=await this.findOne({email});
-      if(!user)  throw new Error("user not found");
-      const salt = user.salt;
-      const hashedPassword=user.password;
-      const userProvidedPassword=createHmac("sha256", salt).update(password).digest("hex");
-      if (hashedPassword !== userProvidedPassword) throw new Error("Incorrect");
-      const token = createToken(user);
-      return token;
-})
+userSchema.methods.matchPassword = async function(password){
+      const salt = this.salt;
+      const hashedPassword = this.password;
+      const userProvidedPassword = createHmac("sha256", salt).update(password).digest("hex");
+      return hashedPassword === userProvidedPassword;
+};
+
 const user = mongoose.model("user", userSchema);
 
 module.exports = user; 

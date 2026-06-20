@@ -6,21 +6,17 @@ function checkloggedinUser(cookieName) {
     const tokenValue = req.cookies[cookieName];
 
     if (!tokenValue) {
-     return  next(); 
+     return next(); 
     }
 
     try {
-      const userPayload =  verifyToken(tokenValue);
-
-     
+      const userPayload = verifyToken(tokenValue);
       req.user = userPayload;
-
-      
       next();
     } catch (error) {
-     
-      console.error('Error verifying token:', error);
-      return res.status(401).json({ error: 'Invalid token' });
+      console.error('Error verifying token:', error.name, error.message);
+      res.clearCookie(cookieName);
+      next();
     }
   };
 }

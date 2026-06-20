@@ -6,11 +6,11 @@ export default function OrderList() {
   const [filter, setFilter] = useState({
     customer: '',
     category: '',
-    status: '',
+    status: '',                                                                
   });
 
   useEffect(() => {
-    fetch('https://rugas-orm-demo-xi.vercel.app/user/allOrders')
+    fetch('http://localhost:8000/user/allOrders')
       .then((res) => res.json())
       .then((data) => {
        

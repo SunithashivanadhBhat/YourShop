@@ -16,6 +16,7 @@ body {
   .navbar {
     display: flex
     ;
+    background-color: lightblue;
         justify-content: space-between;
         align-items: center;
         padding: 20px 50px;
@@ -48,6 +49,36 @@ body {
     margin-top: -12px;
     font-family: cursive;
   }
+
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .profile-avatar {
+    width: 40px;
+    height: 28px !important;
+    border-radius: 50%;
+    background-color: white;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+  .logout-btn {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 5px 15px;
+    border-radius: 26px;
+    cursor: pointer;
+    font-family: cursive;
+  }
+  
   
   
  li{

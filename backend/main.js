@@ -4,10 +4,12 @@ const path= require("path");
 const app=express();
 const bodyParser = require("body-parser");
 const dotenv= require("dotenv");
+dotenv.config();
 const cookieParser=require("cookie-parser");
 const {checkloggedinUser}= require("./middleware/index");
 const mongoose= require("mongoose");
 const userRoute= require("./routes/userRoute.js");
+const orderRoute= require("./routes/orderRoute.js");
 const cors = require("cors");
 const port=process.env.PORT;
 mongoose.connect(process.env.MONGO_URL, {
@@ -29,7 +31,7 @@ mongoose.connect(process.env.MONGO_URL, {
   app.use(bodyParser.json()); 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cors({
-  origin: "https://rugas-orm-demo-w3zi.vercel.app", 
+  origin: "http://localhost:3000", 
   credentials: true
 }));
 app.use(cookieParser());
@@ -46,6 +48,7 @@ app.get("/", (req, res) => {
  return res.json("server running");
 })
 app.use("/user", userRoute);
+app.use("/api/orders", orderRoute);
 app.listen(port, ()=>{
     console.log(`server running ${port}`);
 })

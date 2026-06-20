@@ -1,44 +1,109 @@
-import {React, useState} from 'react'
+import React, { useState } from "react";
 import "./createAccoun.css";
-import Nav from "./nav"
-export default function Login() {
-  const [userAccountVerify, setUserAccountVerify]= useState({
-      email: "",
-     password:""
-    })
-    const handleChange=(e)=>{
-      setUserAccountVerify({...userAccountVerify,   [e.target.name]: e.target.value})
-  
-    }
-  const handleSubmit=async(e)=>{
+import withoutBackgroundImage from './images/login.png';
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+
+
+export default function CreateAccount() {
+  const navigate = useNavigate();
+  const [userAccount, setUserAccount] = useState({
+    email: "",
+    password: ""
+  });
+
+  const handleChange = (e) => {
+  const { name, value } = e.target;
+  setUserAccount({ ...userAccount, [name]: value });
+};
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    try{
-const res= await fetch("https://rugas-orm-demo-xi.vercel.app/user/userLogin", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(userAccountVerify),
-  credentials: "include"
-})
-const result= await res.json();
-console.log(result);
-alert("loged In");
-    }
-    catch(error){
-      {console.log(error)}
-      alert("There is an error occured");
-    }
+    try {
+      const res = await axios.post("http://localhost:8000/user/userLogin", userAccount, {
+        withCredentials: true
+      });
+
+      const result = res.data;
+      console.log(result);
+      alert(result.message || "Logged in successfully");
+       if (res.status === 200) {
+        const user = result.user || {};
+        localStorage.setItem("currentUser", JSON.stringify(user));
+        // Check user role from response and redirect accordingly
+        const role = user.role; // Assuming backend returns { user: { role: 'admin' } }
+        console.log(result);
+        if (role === 'admin') {
+          navigate("/adminDashBoard");
+        } else if (role === 'seller') {
+          navigate("/sellerDashBoard");
+        } else {
+          navigate("/productList"); // Default for buyer
+        }
   }
+    } catch (error) {
+      console.log(error);
+      alert("There is an error occurred");
+    }
+  };
+
   return (
-    <>
-    <Nav/>
-    <div id="Create">
-        <h1>Login here !!</h1>
-        <form style={{height:"170px"}}>
-        Enter the Email<input type="text" name="email" onChange={handleChange}/>
-        Enter the password<input type="text" name="password" onChange={handleChange}/>
-        <button type="submit" onClick={handleSubmit}>Submit</button>
-        </form>
+    <div className="signup-wrapper">
+      <div className="signup-card">
+        
+        {/* Left Section */}
+        <div className="signup-form">
+          <h2 style={{ fontSize: '33px', color:'black' }}>Login to your account</h2>
+          <p className="subtitle">Welcome back! Please Enter Your details</p>
+
+          <form onSubmit={handleSubmit}>
+            <label>Enter You Email</label>
+            <input
+              type="text"
+              name="email"
+              placeholder="Enter your Email"
+              onChange={handleChange}
+              required
+            />
+
+            <label>Enter Your Password</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              onChange={handleChange}
+              required
+            />
+              <div className="login-options">
+              <span>Remember me</span>
+              <a href="#">Forgot password?</a>
+            </div>
+
+           
+
+           
+            
+
+            <button type="submit" className="btn-primary">
+              Login
+            </button>
+          </form>
+
+           <p className="signup-link" onClick={() => navigate("/CreateAccount")}>
+              Don’t have an account? <span>Sign up →</span>
+            </p>
+        </div>
+
+        {/* Right Section */}
+        <div className="signup-image">
+          <img
+            src={withoutBackgroundImage}
+            alt="shopping"
+          />
+          <p>Everything you love, one place</p>
+        </div>
+
+      </div>
     </div>
-    </>
-  )
+  );
 }
