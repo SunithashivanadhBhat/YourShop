@@ -3,6 +3,7 @@ import "./createAccoun.css";
 import withoutBackgroundImage from './images/login.png';
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { buildApiUrl } from "../api";
 
 
 export default function CreateAccount() {
@@ -20,7 +21,7 @@ export default function CreateAccount() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:8000/user/userLogin", userAccount, {
+      const res = await axios.post(buildApiUrl("/user/userLogin"), userAccount, {
         withCredentials: true
       });
 

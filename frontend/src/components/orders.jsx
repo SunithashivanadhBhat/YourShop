@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./orders.css";
+import { buildApiUrl } from "../api";
 
-const BACKEND_URL = "http://localhost:8000/user/allOrders";
+const BACKEND_URL = buildApiUrl("/user/allOrders");
 const AVATAR_COLORS = ["#fcd9b0", "#d1fae5", "#dbeafe", "#fce7f3", "#ede9fe", "#fef3c7", "#d1fae5", "#fce7f3"];
 
 function getInitials(name) {

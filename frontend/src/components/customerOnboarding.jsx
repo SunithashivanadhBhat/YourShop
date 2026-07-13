@@ -1,6 +1,8 @@
 import {React, useState} from 'react'
 import "./createAccoun.css";
 import Nav from "./nav";
+import { buildApiUrl } from "../api";
+
 export default function CustomerOnboarding() {
    const [customer, setCustomer]= useState({
        name:"",
@@ -16,7 +18,7 @@ export default function CustomerOnboarding() {
     const handleSubmit=async(e)=>{
       e.preventDefault();
       try{
-  const res= await fetch("http://localhost:8000/user/createCustomer", {
+  const res= await fetch(buildApiUrl("/user/createCustomer"), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'

@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./sellers.css";
+import { buildApiUrl } from "../api";
 
-const BACKEND_URL = "http://localhost:8000/user/admin/sellers";
+const BACKEND_URL = buildApiUrl("/user/admin/sellers");
 
 const AVATAR_COLORS = ["#fcd9b0", "#d1fae5", "#dbeafe", "#fce7f3", "#ede9fe", "#fef3c7", "#d1fae5", "#fce7f3"];
 

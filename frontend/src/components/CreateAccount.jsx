@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./createAccoun.css";
 import withoutBackgroundImage from './images/withoutBackgroundshoopping.png';
+import { buildApiUrl } from "../api";
 
 export default function CreateAccount() {
   const [userAccount, setUserAccount] = useState({
@@ -17,7 +18,7 @@ export default function CreateAccount() {
     e.preventDefault();
     console.log("executede");
     try {
-      const res = await fetch("http://localhost:8000/user/userCreate", {
+      const res = await fetch(buildApiUrl("/user/userCreate"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

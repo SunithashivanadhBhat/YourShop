@@ -1,6 +1,7 @@
 import {React, useState} from 'react'
 import "./createAccoun.css";
 import Nav from "./nav.jsx";
+import { buildApiUrl } from "../api";
 export default function Product() {
     const [product, setProduct]= useState({
       title:"",
@@ -16,7 +17,7 @@ export default function Product() {
     const handleSubmit=async(e)=>{
       e.preventDefault();
       try{
-  const res= await fetch("http://localhost:8000/user/productAdd", {
+  const res= await fetch(buildApiUrl("/user/productAdd"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(product),

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { removeFromCart, updateQty, clearCart } from "../reduxs/cartslice";
 import "./addToCart.css";
+import { buildApiUrl } from "../api";
 
 const formatINR = (amount) =>
   `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
@@ -132,7 +133,7 @@ export default function CartPage() {
       // Get customer ID from localStorage or create guest customer
       const customerId = localStorage.getItem("customerId") || "guest_customer_" + Date.now();
 
-      const response = await fetch("http://localhost:5000/api/orders/create", {
+      const response = await fetch(buildApiUrl("/api/orders/create"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

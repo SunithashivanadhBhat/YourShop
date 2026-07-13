@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './nav.css';
 import axios from "axios";
 import { useNavigate } from 'react-router-dom';
+import { buildApiUrl } from "../api";
 
 const Nav = () => {
   const navigate = useNavigate();
@@ -19,13 +20,13 @@ const handleNavigateToProfile = async () => {
   console.log(currentUser.role);
     try {
       if(currentUser.role === "admin"){
-        await axios.get('http://localhost:8000/api/check-auth', { withCredentials: true });
+        await axios.get(buildApiUrl('/api/check-auth'), { withCredentials: true });
         navigate("/adminDashboard");
       } else if(currentUser.role === "seller"){
-        await axios.get('http://localhost:8000/api/check-auth', { withCredentials: true });
+        await axios.get(buildApiUrl('/api/check-auth'), { withCredentials: true });
         navigate("/sellerDashboard");
       } else {
-        await axios.get('http://localhost:8000/api/check-auth', { withCredentials: true });
+        await axios.get(buildApiUrl('/api/check-auth'), { withCredentials: true });
         navigate("/productList");
       }
      
@@ -35,7 +36,7 @@ const handleNavigateToProfile = async () => {
   };
   const handleNavigate = async () => {
     try {
-      await axios.get('http://localhost:8000/api/check-auth', { withCredentials: true });
+      await axios.get(buildApiUrl('/api/check-auth'), { withCredentials: true });
       navigate("/CustomerOnboarding");
     } catch (error) {
       if (error.response && error.response.status === 401) {

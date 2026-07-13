@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { buildApiUrl } from "../api";
 
 
 
@@ -757,7 +758,7 @@ export default function SellerDashboard() {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/user/seller/dashboard', { withCredentials: true });
+        const response = await axios.get(buildApiUrl('/user/seller/dashboard'), { withCredentials: true });
         setDashboardData(response.data);
       } catch (error) {
         console.error('Error fetching dashboard data:', error);
@@ -766,7 +767,7 @@ export default function SellerDashboard() {
 
     const fetchProducts = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/user/seller/products', { withCredentials: true });
+        const response = await axios.get(buildApiUrl('/user/seller/products'), { withCredentials: true });
         setProducts(response.data);
       } catch (error) {
         console.error('Error fetching products:', error);
@@ -775,7 +776,7 @@ export default function SellerDashboard() {
 
     const fetchOrders = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/user/seller/orders', { withCredentials: true });
+        const response = await axios.get(buildApiUrl('/user/seller/orders'), { withCredentials: true });
         setOrders(response.data);
       } catch (error) {
         console.error('Error fetching orders:', error);
@@ -796,11 +797,11 @@ export default function SellerDashboard() {
     try {
       console.log("hai", currentUser);
       const payload = { ...form, role: "seller", userId: currentUser.id };
-      const response = await axios.post('http://localhost:8000/user/seller/products', payload, { withCredentials: true });
+      const response = await axios.post(buildApiUrl('/user/seller/products'), payload, { withCredentials: true });
       setProducts([...products, response.data]);
       setForm({ title: "", price: "", category: "Electronics", description: "", image: "" });
       // Refresh dashboard data
-      const dashboardResponse = await axios.get('http://localhost:8000/user/seller/dashboard', { withCredentials: true });
+      const dashboardResponse = await axios.get(buildApiUrl('/user/seller/dashboard'), { withCredentials: true });
       setDashboardData(dashboardResponse.data);
     } catch (error) {
       console.error('Error adding product:', error);
@@ -810,7 +811,7 @@ export default function SellerDashboard() {
   // Handle edit product
   const handleEditProduct = async (productId, updatedData) => {
     try {
-      const response = await axios.put(`http://localhost:8000/user/seller/products/${productId}`, updatedData, { withCredentials: true });
+      const response = await axios.put(buildApiUrl(`/user/seller/products/${productId}`), updatedData, { withCredentials: true });
       setProducts(products.map(p => p._id === productId ? response.data : p));
     } catch (error) {
       console.error('Error updating product:', error);
@@ -820,10 +821,10 @@ export default function SellerDashboard() {
   // Handle delete product
   const handleDeleteProduct = async (productId) => {
     try {
-      await axios.delete(`http://localhost:8000/user/seller/products/${productId}`, { withCredentials: true });
+      await axios.delete(buildApiUrl(`/user/seller/products/${productId}`), { withCredentials: true });
       setProducts(products.filter(p => p._id !== productId));
       // Refresh dashboard data
-      const dashboardResponse = await axios.get('http://localhost:8000/user/seller/dashboard', { withCredentials: true });
+      const dashboardResponse = await axios.get(buildApiUrl('/user/seller/dashboard'), { withCredentials: true });
       setDashboardData(dashboardResponse.data);
     } catch (error) {
       console.error('Error deleting product:', error);

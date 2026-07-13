@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import "./orderList.css";
 import Nav from "./nav";
+import { buildApiUrl } from "../api";
 export default function OrderList() {
   const [orderData, setOrderData] = useState([]);
   const [filter, setFilter] = useState({
@@ -10,7 +11,7 @@ export default function OrderList() {
   });
 
   useEffect(() => {
-    fetch('http://localhost:8000/user/allOrders')
+    fetch(buildApiUrl('/user/allOrders'))
       .then((res) => res.json())
       .then((data) => {
        

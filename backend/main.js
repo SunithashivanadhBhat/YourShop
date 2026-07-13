@@ -30,8 +30,22 @@ mongoose.connect(process.env.MONGO_URL, {
   })
   app.use(bodyParser.json()); 
 app.use(bodyParser.urlencoded({ extended: true }));
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:3001",
+  process.env.FRONTEND_URL,
+  "https://your-shop-dalkr9dw0-ssbh888-9795s-projects.vercel.app"
+].filter(Boolean);
+
 app.use(cors({
-  origin: "http://localhost:3000", 
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new Error("Not allowed by CORS"));
+  },
   credentials: true
 }));
 app.use(cookieParser());

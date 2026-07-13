@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./adminDasBoard.css";
+import { buildApiUrl } from "../api";
 
 // ── Mini SVG Icons ──────────────────────────────────────────
 const Icon = {
@@ -185,10 +186,10 @@ export default function AdminDashboard() {
     const loadAdminDashboard = async () => {
       try {
         const [summaryRes, ordersRes, productsRes, sellersRes] = await Promise.all([
-          fetch("http://localhost:8000/user/admin/summary"),
-          fetch("http://localhost:8000/user/admin/orders"),
-          fetch("http://localhost:8000/user/admin/products"),
-          fetch("http://localhost:8000/user/admin/sellers"),
+          fetch(buildApiUrl("/user/admin/summary")),
+          fetch(buildApiUrl("/user/admin/orders")),
+          fetch(buildApiUrl("/user/admin/products")),
+          fetch(buildApiUrl("/user/admin/sellers")),
         ]);
 
         const summaryData = await summaryRes.json();
@@ -275,7 +276,7 @@ export default function AdminDashboard() {
     const newEmail = prompt("Enter new email:", currentEmail);
     if (newName && newEmail) {
       try {
-        const res = await fetch(`http://localhost:8000/user/admin/sellers/${sellerId}`, {
+        const res = await fetch(buildApiUrl(`/user/admin/sellers/${sellerId}`), {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name: newName, email: newEmail }),
@@ -304,7 +305,7 @@ export default function AdminDashboard() {
   const handleDeleteSeller = async (sellerId) => {
     if (window.confirm("Are you sure you want to delete this seller?")) {
       try {
-        const res = await fetch(`http://localhost:8000/user/admin/sellers/${sellerId}`, {
+        const res = await fetch(buildApiUrl(`/user/admin/sellers/${sellerId}`), {
           method: "DELETE",
         });
         if (res.ok) {

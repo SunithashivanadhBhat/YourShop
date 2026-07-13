@@ -1,6 +1,7 @@
 import {React, useState, useEffect} from 'react'
 import "./createAccoun.css";
 import Nav from "./nav"
+import { buildApiUrl } from "../api";
 export default function CustomerAndProduct() {
      const [product, setProduct]= useState({
         customer:"",
@@ -25,7 +26,7 @@ export default function CustomerAndProduct() {
       const handleSubmit=async(e)=>{
         e.preventDefault();
         try{
-    const res= await fetch("http://localhost:8000/user/order", {
+    const res= await fetch(buildApiUrl("/user/order"), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -53,7 +54,7 @@ export default function CustomerAndProduct() {
         
          const [customerData, setCustomer]=useState([]);
          useEffect(() => {
-            fetch("http://localhost:8000/user/getCustomer")
+            fetch(buildApiUrl("/user/getCustomer"))
               .then((res) => res.json())
               .then((data) => {
                 setCustomer(data); 
