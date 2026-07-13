@@ -1,13 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import './productList.css';
-import { useSelector, useDispatch } from 'react-redux';
-import { increment, decrement } from '../reduxs/counterslice';
 import Nav from './nav';
 import { Link } from 'react-router-dom';
 
 export default function ProductList() {
-  const count = useSelector((state) => state.counter.value);
-  const dispatch = useDispatch();
   const [productData, setProduct] = useState([]);
   const [loading, setLoading] = useState(true);
 

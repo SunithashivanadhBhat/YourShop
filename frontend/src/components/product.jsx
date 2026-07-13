@@ -28,14 +28,13 @@ export default function Product() {
   alert(result);
       }
       catch(error){
-        {console.log(error)}
+        console.log(error);
         alert("There is an error occured");
       }
     }
    
   return (
-    <div>
-         <>
+    <>
     <Nav/>
     <div id="Create">
         <h1>Add Your Product!!</h1>
@@ -49,6 +48,5 @@ export default function Product() {
         </form>
     </div>
     </>
-    </div>
   )
 }

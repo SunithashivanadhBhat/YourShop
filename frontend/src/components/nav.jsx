@@ -34,19 +34,7 @@ const handleNavigateToProfile = async () => {
      console.log(error);
     }
   };
-  const handleNavigate = async () => {
-    try {
-      await axios.get(buildApiUrl('/api/check-auth'), { withCredentials: true });
-      navigate("/CustomerOnboarding");
-    } catch (error) {
-      if (error.response && error.response.status === 401) {
-        alert('Please create an account or sign in first!');
-      } else {
-        console.error('Auth check error:', error);
-        alert('Something went wrong. Please try again later.');
-      }
-    }
-  };
+
 
   const handleLogout = () => {
     localStorage.removeItem("currentUser");
@@ -58,11 +46,11 @@ const handleNavigateToProfile = async () => {
   return (
     <>
       <nav className="navbar">
-        <img src="" />
+        <img src="" alt="logo" />
         <ul className="nav-links" style={{marginTop: "17px"}}>
           <li><a href="/">Home</a></li>
           <li><a href="/productList">Product List</a></li>
-          <li><a href="#">Support</a></li>
+          <li><button type="button" style={{background: 'none', border: 'none', cursor: 'pointer', color: 'inherit'}}>Support</button></li>
           {isLoggedIn ? (
             <li className="user-profile">
               <button className="profile-avatar" onClick = {handleNavigateToProfile}>
