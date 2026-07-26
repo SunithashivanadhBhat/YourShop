@@ -140,12 +140,6 @@ const products1 = [
   { icon: "💻", name: "Laptop Pro 15",       sub: "450+ sold",    price: "$ 1,500" },
 ];
 
-const products2 = [
-  { icon: "📱", name: "Smartphone X",        sub: "1,200 sold · 87n sold", price: "$499"   },
-  { icon: "🎧", name: "Wireless Headphones", sub: "875 · 87n sold",         price: "$80"    },
-  { icon: "💻", name: "Laptop Pro 15",        sub: "1,500 sold",             price: "$1,500" },
-];
-
 const feed = [
   { name: "John Doe",   action: "added a new product",  time: "10 minutes ago" },
   { name: "Sara Smith", action: "updated a product",     time: "1 hour ago"    },
@@ -173,7 +167,6 @@ export default function AdminDashboard() {
   });
   const [topSellers, setTopSellers] = useState([]);
   const [recentProducts, setRecentProducts] = useState([]);
-  const [productsList, setProductsList] = useState([]);
   const [activityFeed, setActivityFeed] = useState([]);
   const [sellerOverview, setSellerOverview] = useState({
     activeSellers: 0,
@@ -239,7 +232,7 @@ export default function AdminDashboard() {
 
         const productsData = productsRes.ok ? await productsRes.json() : [];
         if (productsRes.ok) {
-          setProductsList(productsData);
+          setRecentProducts(productsData.slice(0, 3));
         } else {
           console.error("Admin products fetch failed");
         }
@@ -268,7 +261,6 @@ export default function AdminDashboard() {
 
   const sellersToDisplay = topSellers.length ? topSellers : defaultTopSellers;
   const productsToDisplay = recentProducts.length ? recentProducts : products1;
-  const productsListDisplay = productsList.length ? productsList.slice(0, 3) : products2;
   const feedToDisplay = activityFeed.length ? activityFeed : feed;
 
   const handleEditSeller = async (sellerId, currentName, currentEmail) => {
@@ -349,11 +341,26 @@ export default function AdminDashboard() {
         <ul className="sidebar-nav">
           {navItems.map(({ label, Icon: NavIcon, arrow }) => (
             <li key={label} className={active === label ? "active" : ""}>
-              <a href="#" onClick={e => { e.preventDefault(); if (label === "Products") { navigate('/productList'); } else if(label === "Sellers") { navigate('/allSellers'); } else if(label === 'Orders') { navigate('/allOrders'); } else { setActive(label); } }}>
+              <button
+                type="button"
+                className="sidebar-nav-link"
+                onClick={e => {
+                  e.preventDefault();
+                  if (label === "Products") {
+                    navigate('/productList');
+                  } else if (label === "Sellers") {
+                    navigate('/allSellers');
+                  } else if (label === 'Orders') {
+                    navigate('/allOrders');
+                  } else {
+                    setActive(label);
+                  }
+                }}
+              >
                 <span className="nav-icon"><NavIcon/></span>
                 {label}
                 {arrow && <span className="nav-arrow"><Icon.ChevronRight/></span>}
-              </a>
+              </button>
             </li>
           ))}
         </ul>

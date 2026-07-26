@@ -239,6 +239,15 @@ const styles = `
     flex-direction: row;
   
   }
+
+  .nav-link.button-reset {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
   .user-avatar-top {
     width: 36px;
     height: 36px;
@@ -617,6 +626,10 @@ const styles = `
     display: flex;
     align-items: center;
     gap: 4px;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
   }
 
   .order-item {
@@ -736,7 +749,7 @@ const navItems = [
 export default function SellerDashboard() {
   const [activeNav, setActiveNav] = useState("Dashboard");
   const navigate = useNavigate();
-  const [currentUser, setCurrentUser] = useState(() => {
+  const [currentUser] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("currentUser") || "{}");
     } catch {
@@ -808,16 +821,6 @@ export default function SellerDashboard() {
     }
   };
 
-  // Handle edit product
-  const handleEditProduct = async (productId, updatedData) => {
-    try {
-      const response = await axios.put(buildApiUrl(`/user/seller/products/${productId}`), updatedData, { withCredentials: true });
-      setProducts(products.map(p => p._id === productId ? response.data : p));
-    } catch (error) {
-      console.error('Error updating product:', error);
-    }
-  };
-
   // Handle delete product
   const handleDeleteProduct = async (productId) => {
     try {
@@ -862,8 +865,8 @@ export default function SellerDashboard() {
       key={item.label}
       className={`nav-item ${activeNav === item.label ? "active" : ""}`}
     >
-      <a
-        href="#"
+      <button
+        type="button"
         onClick={(e) => {
           e.preventDefault();
 
@@ -881,12 +884,12 @@ export default function SellerDashboard() {
             setActiveNav(item.label);
           }
         }}
-        className="nav-link"
+        className="nav-link button-reset"
       >
         <span className="nav-icon">{item.icon}</span>
         <span>{item.label}</span>
         {item.chevron && <span className="chevron">›</span>}
-      </a>
+      </button>
     </div>
             ))}
           </nav>
@@ -1060,7 +1063,7 @@ export default function SellerDashboard() {
               <div className="orders-card">
                 <div className="orders-header">
                   <div className="card-title" style={{ margin: 0 }}>Recent Orders</div>
-                  <a className="view-all-link">View All ›</a>
+                  <button type="button" className="view-all-link">View All ›</button>
                 </div>
                 {orders.slice(0, 3).map((o, i) => (
                   <div className="order-item" key={o._id}>

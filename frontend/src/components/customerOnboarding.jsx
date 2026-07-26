@@ -30,7 +30,7 @@ export default function CustomerOnboarding() {
   alert(result);
       }
       catch(error){
-        {console.log(error)}
+        console.log(error);
         alert("There is an error occured");
       }
     }

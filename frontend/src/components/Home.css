@@ -43,4 +43,14 @@ body {
     border: 1px solid transparent;
     box-shadow: 3px 2px 11px 3px;
   }
+
+  .nav-link-button {
+    background: none;
+    border: none;
+    color: #fff;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+  }
   

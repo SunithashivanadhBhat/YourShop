@@ -177,6 +177,20 @@ body {
   background: rgba(255,255,255,0.25);
 }
 
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
 /* ─────────────────────────────────────
    MAIN
 ───────────────────────────────────── */

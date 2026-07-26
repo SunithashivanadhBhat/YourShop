@@ -77,7 +77,7 @@ export default function CreateAccount() {
             />
               <div className="login-options">
               <span>Remember me</span>
-              <a href="#">Forgot password?</a>
+              <button type="button" className="link-button">Forgot password?</button>
             </div>
 
            

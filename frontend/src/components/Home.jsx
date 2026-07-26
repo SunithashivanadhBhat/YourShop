@@ -1,6 +1,5 @@
 import React from 'react'
 import './Home.css';
-import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 export default function Home() {
      const navigate = useNavigate();
@@ -12,13 +11,13 @@ export default function Home() {
   return (
     <div className="container">
       <nav className="navbar">
-      <img src=""/>
+      <img src="" alt="" />
       <ul className="nav-links">
         
         <li><a href="/">Home</a></li>
         <li><a href="/">About</a></li>
-        <li><a href="#">Support</a></li>
-        <li><a href="#">Contact</a></li>
+        <li><button type="button" className="nav-link-button">Support</button></li>
+        <li><button type="button" className="nav-link-button">Contact</button></li>
         <li><button className="sign-in-btn" onClick={()=>navigate("/CreateAccount")}>Sign In / Sign Up</button></li>
       </ul>
     </nav>
